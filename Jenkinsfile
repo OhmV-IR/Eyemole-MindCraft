@@ -7,7 +7,7 @@
 //   for standalone targets in this version; the editor script switches to Mono if needed.
 // - BuildPipeline.BuildPlayer returns a string here, not a BuildReport. The editor
 //   script handles this; harmless errors logged under -nographics do not fail the build.
-// - Agent image modules (UNITY_INSTALLS): 2017.4.40f1:6e14067f8a9a:windows-mono,webgl
+// - Agent image modules (UNITY_INSTALLS): 2017.4.40f1:6e14067f8a9a:windows-mono
 def buildDir(String target, String buildType) {
   def projectPrefix = (env.PROJECT_DIR == '.') ? '' : "${env.PROJECT_DIR}/"
   return "${projectPrefix}Builds/${target}/${buildType}"
@@ -37,12 +37,12 @@ pipeline {
       matrix {
         axes {
           axis {
-            // Unity -buildTarget names. Remove the platforms this project doesn't ship.
-            // WebGL is left out: the bundled Accord.Controls.Audio.dll references
-            // System.Windows.Forms, which WebGL players can't include, and the
-            // SteamVR + Muse EEG setup only runs on desktop anyway.
+            // Unity -buildTarget names.
+            // Win64 only: SteamVR and the Muse Direct app are Windows only. The project
+            // also has Windows Mixed Reality on for UWP; add 'WindowsStoreApps' (on the
+            // Windows template) only if that build ships.
             name 'TARGET'
-            values 'Linux64', 'Win64'
+            values 'Win64'
           }
           axis {
             // Add 'Development' to also build development players
